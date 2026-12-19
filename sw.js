@@ -1,4 +1,4 @@
-const CACHE_NAME = "dayflow-shell-v6";
+const CACHE_NAME = "dayflow-shell-v9";
 const APP_SHELL = [
     "./",
     "./index.html",
@@ -14,7 +14,16 @@ const APP_SHELL = [
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(APP_SHELL))
+            .then(cache => Promise.all(APP_SHELL.map(async path => {
+                const request = new Request(new URL(path, self.registration.scope), {
+                    cache: "reload"
+                });
+                const response = await fetch(request);
+                if (!response.ok) {
+                    throw new Error(`Could not cache ${path}: ${response.status}`);
+                }
+                await cache.put(request, response);
+            })))
             .then(() => self.skipWaiting())
     );
 });

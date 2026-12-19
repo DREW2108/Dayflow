@@ -32,46 +32,50 @@ const CATEGORIES = [
 ];
 
 const APPEARANCE_PALETTES = {
-    rose: {
-        swatch: "#a86162",
-        light: { bg: "#f2e9e2", surface: "rgba(255,249,244,.9)", deep: "rgba(237,222,213,.86)", text: "#493a36", muted: "#806e65", accent: "#a86162", accentSurface: "rgba(168,97,98,.12)", glow: "rgba(204,133,119,.3)", secondary: "rgba(218,180,131,.23)", banner: ["#ecddd3", "#f4e8df"], bannerBorder: "rgba(168,97,98,.2)" },
-        dark: { bg: "#211b1a", surface: "rgba(54,41,38,.9)", deep: "rgba(37,29,28,.9)", text: "#f2e7df", muted: "#b7a39a", accent: "#d59a91", accentSurface: "rgba(213,154,145,.14)", glow: "rgba(190,105,95,.32)", secondary: "rgba(213,170,113,.2)", banner: ["#49312f", "#30282d"], bannerBorder: "rgba(213,154,145,.22)" }
-    },
-    sage: {
-        swatch: "#667b59",
-        light: { bg: "#eaeee4", surface: "rgba(249,250,242,.9)", deep: "rgba(222,230,213,.86)", text: "#3d4639", muted: "#707b69", accent: "#667b59", accentSurface: "rgba(102,123,89,.12)", glow: "rgba(126,157,101,.3)", secondary: "rgba(190,180,125,.22)", banner: ["#dce7d7", "#edf0df"], bannerBorder: "rgba(102,123,89,.2)" },
-        dark: { bg: "#1b221c", surface: "rgba(43,55,43,.9)", deep: "rgba(30,40,31,.9)", text: "#e9eee3", muted: "#aab6a2", accent: "#a5bb91", accentSurface: "rgba(165,187,145,.13)", glow: "rgba(103,153,99,.3)", secondary: "rgba(186,174,103,.18)", banner: ["#293d31", "#29352e"], bannerBorder: "rgba(165,187,145,.2)" }
+    violet: {
+        swatch: "#7768ed",
+        light: { bg: "#f0efff", surface: "rgba(255,255,255,.9)", deep: "rgba(229,228,255,.88)", surfaceLight: "rgba(255,255,255,.76)", border: "rgba(77,70,139,.14)", text: "#292744", muted: "#74728e", accent: "#6959d9", accentSurface: "rgba(105,89,217,.12)", glow: "rgba(130,113,255,.3)", secondary: "rgba(58,196,219,.23)", banner: ["#dfdfff", "#e7f4ff"], bannerBorder: "rgba(105,89,217,.2)" },
+        dark: { bg: "#111322", surface: "rgba(38,40,65,.9)", deep: "rgba(25,27,46,.9)", surfaceLight: "rgba(255,255,255,.075)", border: "rgba(255,255,255,.12)", text: "#f3f2ff", muted: "#a5a5c1", accent: "#aaa0ff", accentSurface: "rgba(170,160,255,.14)", glow: "rgba(130,113,255,.34)", secondary: "rgba(58,196,219,.2)", banner: ["#29294e", "#1c3547"], bannerBorder: "rgba(170,160,255,.23)" }
     },
     ocean: {
-        swatch: "#557d80",
-        light: { bg: "#e8efed", surface: "rgba(247,251,249,.9)", deep: "rgba(216,231,228,.86)", text: "#394746", muted: "#6d7d79", accent: "#557d80", accentSurface: "rgba(85,125,128,.12)", glow: "rgba(100,166,157,.28)", secondary: "rgba(198,176,132,.2)", banner: ["#d4e6e1", "#e7ece1"], bannerBorder: "rgba(85,125,128,.2)" },
-        dark: { bg: "#1a2323", surface: "rgba(40,56,56,.9)", deep: "rgba(27,39,39,.9)", text: "#e6efec", muted: "#a4b8b2", accent: "#94bbb3", accentSurface: "rgba(148,187,179,.13)", glow: "rgba(82,157,149,.3)", secondary: "rgba(196,166,112,.18)", banner: ["#25403d", "#293b3a"], bannerBorder: "rgba(148,187,179,.2)" }
+        swatch: "#3887ee",
+        light: { bg: "#edf5ff", surface: "rgba(255,255,255,.92)", deep: "rgba(219,235,255,.88)", surfaceLight: "rgba(255,255,255,.78)", border: "rgba(45,91,145,.14)", text: "#263c56", muted: "#6d8096", accent: "#286fc9", accentSurface: "rgba(40,111,201,.12)", glow: "rgba(75,151,247,.28)", secondary: "rgba(56,205,216,.22)", banner: ["#d8eaff", "#dcf6fa"], bannerBorder: "rgba(40,111,201,.2)" },
+        dark: { bg: "#101a2a", surface: "rgba(34,51,75,.9)", deep: "rgba(22,35,54,.9)", surfaceLight: "rgba(255,255,255,.075)", border: "rgba(255,255,255,.12)", text: "#edf5ff", muted: "#a2b5cb", accent: "#8ebeff", accentSurface: "rgba(142,190,255,.14)", glow: "rgba(54,131,229,.31)", secondary: "rgba(53,211,216,.19)", banner: ["#183a61", "#17434c"], bannerBorder: "rgba(142,190,255,.22)" }
     },
-    honey: {
-        swatch: "#9e7439",
-        light: { bg: "#f1ecdf", surface: "rgba(255,251,241,.91)", deep: "rgba(235,224,200,.86)", text: "#494132", muted: "#817660", accent: "#9e7439", accentSurface: "rgba(158,116,57,.12)", glow: "rgba(198,157,87,.3)", secondary: "rgba(180,120,105,.18)", banner: ["#eee2c9", "#f5eddc"], bannerBorder: "rgba(158,116,57,.2)" },
-        dark: { bg: "#242016", surface: "rgba(55,47,32,.91)", deep: "rgba(38,33,23,.9)", text: "#f2ebd9", muted: "#b8aa8c", accent: "#d5b078", accentSurface: "rgba(213,176,120,.13)", glow: "rgba(184,134,55,.28)", secondary: "rgba(176,110,94,.18)", banner: ["#493a25", "#373126"], bannerBorder: "rgba(213,176,120,.2)" }
+    mint: {
+        swatch: "#16a982",
+        light: { bg: "#ecfaf5", surface: "rgba(255,255,255,.92)", deep: "rgba(213,242,229,.88)", surfaceLight: "rgba(255,255,255,.78)", border: "rgba(36,111,85,.14)", text: "#24463b", muted: "#68867b", accent: "#08795e", accentSurface: "rgba(8,121,94,.12)", glow: "rgba(31,184,137,.27)", secondary: "rgba(110,165,255,.2)", banner: ["#d4f1e4", "#dcefff"], bannerBorder: "rgba(8,121,94,.2)" },
+        dark: { bg: "#101f1d", surface: "rgba(34,60,54,.9)", deep: "rgba(21,41,38,.9)", surfaceLight: "rgba(255,255,255,.075)", border: "rgba(255,255,255,.12)", text: "#e9faf4", muted: "#9fc2b5", accent: "#61dcb8", accentSurface: "rgba(97,220,184,.14)", glow: "rgba(23,165,122,.3)", secondary: "rgba(87,146,238,.18)", banner: ["#16493d", "#183c52"], bannerBorder: "rgba(97,220,184,.22)" }
     },
-    lavender: {
-        swatch: "#826d91",
-        light: { bg: "#eee9f0", surface: "rgba(251,247,252,.91)", deep: "rgba(229,219,234,.86)", text: "#453e49", muted: "#807486", accent: "#826d91", accentSurface: "rgba(130,109,145,.12)", glow: "rgba(156,126,170,.28)", secondary: "rgba(204,174,133,.2)", banner: ["#e6ddeb", "#f0e5e4"], bannerBorder: "rgba(130,109,145,.2)" },
-        dark: { bg: "#201b24", surface: "rgba(49,41,56,.91)", deep: "rgba(34,29,39,.9)", text: "#eee7f1", muted: "#b2a6b9", accent: "#bba8c8", accentSurface: "rgba(187,168,200,.13)", glow: "rgba(137,105,159,.29)", secondary: "rgba(197,157,115,.18)", banner: ["#3b3047", "#332b37"], bannerBorder: "rgba(187,168,200,.2)" }
+    coral: {
+        swatch: "#ed6b78",
+        light: { bg: "#fff0f2", surface: "rgba(255,255,255,.93)", deep: "rgba(255,222,228,.88)", surfaceLight: "rgba(255,255,255,.8)", border: "rgba(145,59,76,.14)", text: "#4b3038", muted: "#896a72", accent: "#c4485c", accentSurface: "rgba(196,72,92,.12)", glow: "rgba(244,111,131,.28)", secondary: "rgba(255,177,91,.2)", banner: ["#ffdee6", "#fff0dc"], bannerBorder: "rgba(196,72,92,.2)" },
+        dark: { bg: "#241720", surface: "rgba(61,39,49,.9)", deep: "rgba(40,27,35,.9)", surfaceLight: "rgba(255,255,255,.075)", border: "rgba(255,255,255,.12)", text: "#fff0f3", muted: "#c2a3ac", accent: "#ff9aa6", accentSurface: "rgba(255,154,166,.14)", glow: "rgba(227,74,103,.3)", secondary: "rgba(245,165,75,.18)", banner: ["#502333", "#49331f"], bannerBorder: "rgba(255,154,166,.22)" }
+    },
+    amber: {
+        swatch: "#e7a12d",
+        light: { bg: "#fff7e9", surface: "rgba(255,255,255,.93)", deep: "rgba(250,234,203,.88)", surfaceLight: "rgba(255,255,255,.8)", border: "rgba(125,87,29,.14)", text: "#493c2b", muted: "#84745c", accent: "#a96a08", accentSurface: "rgba(169,106,8,.12)", glow: "rgba(238,172,66,.27)", secondary: "rgba(98,152,242,.18)", banner: ["#f8e6bf", "#e3f0ff"], bannerBorder: "rgba(169,106,8,.2)" },
+        dark: { bg: "#241e12", surface: "rgba(58,49,32,.91)", deep: "rgba(40,34,23,.9)", surfaceLight: "rgba(255,255,255,.075)", border: "rgba(255,255,255,.12)", text: "#fff5df", muted: "#c1ad8a", accent: "#ffc45c", accentSurface: "rgba(255,196,92,.14)", glow: "rgba(214,147,37,.28)", secondary: "rgba(85,145,235,.18)", banner: ["#483519", "#1d3b55"], bannerBorder: "rgba(255,196,92,.22)" }
     }
 };
 
 const LEGACY_PALETTES = {
-    "#a78bfa": "lavender",
-    "#34d399": "sage",
+    "#a78bfa": "violet",
+    "#34d399": "mint",
     "#60a5fa": "ocean",
-    "#f59e0b": "honey",
-    "#fb7185": "rose"
+    "#f59e0b": "amber",
+    "#fb7185": "coral",
+    rose: "coral",
+    sage: "mint",
+    honey: "amber",
+    lavender: "violet"
 };
 
 const FONT_FAMILIES = {
     system: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    rounded: '"Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif',
-    serif: 'Georgia, "Times New Roman", serif',
-    mono: '"Courier New", Consolas, monospace'
+    geometric: '"Avenir Next", "Century Gothic", "Segoe UI", sans-serif',
+    clean: '"Segoe UI", "Helvetica Neue", Arial, sans-serif',
+    mono: '"SFMono-Regular", Consolas, "Liberation Mono", monospace'
 };
 
 function getTodayKey() {
@@ -275,10 +279,10 @@ function createDefaultData() {
         records: {},
         water: {},
         personalActivities: [],
-        accent: "#a86162",
-        palette: "rose",
-        theme: "light",
-        font: "serif"
+        accent: "#7768ed",
+        palette: "violet",
+        theme: "dark",
+        font: "system"
     };
 
 }
@@ -1376,21 +1380,21 @@ function renderStatistics() {
 
 function loadAppearance() {
     const root = document.documentElement;
-    const theme = data.theme === "dark" ? "dark" : "light";
+    const theme = data.theme === "light" ? "light" : "dark";
     const font = Object.prototype.hasOwnProperty.call(FONT_FAMILIES, data.font)
         ? data.font
-        : "serif";
+        : "system";
     const paletteId = APPEARANCE_PALETTES[data.palette]
         ? data.palette
-        : LEGACY_PALETTES[data.accent] || "rose";
+        : LEGACY_PALETTES[data.palette] || LEGACY_PALETTES[data.accent] || "violet";
     const palette = APPEARANCE_PALETTES[paletteId];
     const colors = palette[theme];
     const semantic = theme === "light"
-        ? { green: "#648064", blue: "#617d91", pink: "#a96770", orange: "#a6783e" }
-        : { green: "#9bb69a", blue: "#91acbd", pink: "#d59a91", orange: "#d4ae75" };
+        ? { green: "#18886d", blue: "#3677c8", pink: "#cc5471", orange: "#b77415" }
+        : { green: "#54d2a8", blue: "#73b0ff", pink: "#ff899c", orange: "#ffc05c" };
     const shared = theme === "light"
-        ? { track: "#ded7cf", hole: "#fffaf5", grid: "rgba(70,58,51,.13)", chartTrack: "rgba(70,58,51,.1)" }
-        : { track: "#3d3532", hole: "#2a2322", grid: "rgba(255,255,255,.1)", chartTrack: "rgba(255,255,255,.08)" };
+        ? { track: "#e1e6f0", hole: "#fff", grid: "rgba(40,52,77,.12)", chartTrack: "rgba(40,52,77,.08)" }
+        : { track: "#34384c", hole: "#24273b", grid: "rgba(255,255,255,.1)", chartTrack: "rgba(255,255,255,.08)" };
 
     data.palette = paletteId;
     data.accent = palette.swatch;
@@ -1401,12 +1405,8 @@ function loadAppearance() {
     root.style.setProperty("--bg", colors.bg);
     root.style.setProperty("--surface", colors.surface);
     root.style.setProperty("--surface-deep", colors.deep);
-    root.style.setProperty("--surface-light", theme === "light"
-        ? "rgba(255,255,255,.72)"
-        : "rgba(255,255,255,.075)");
-    root.style.setProperty("--border", theme === "light"
-        ? "rgba(70,58,51,.14)"
-        : "rgba(255,255,255,.11)");
+    root.style.setProperty("--surface-light", colors.surfaceLight);
+    root.style.setProperty("--border", colors.border);
     root.style.setProperty("--text", colors.text);
     root.style.setProperty("--muted", colors.muted);
     root.style.setProperty("--accent", colors.accent);
@@ -1424,8 +1424,7 @@ function loadAppearance() {
     Object.entries(semantic).forEach(([name, value]) => {
         root.style.setProperty(`--${name}`, value);
     });
-    document.querySelector('meta[name="theme-color"]').content =
-        theme === "light" ? "#f1f4fa" : "#101018";
+    document.querySelector('meta[name="theme-color"]').content = colors.bg;
 
     document.querySelectorAll(".theme-option").forEach(button => {
         const selected = button.dataset.theme === theme;

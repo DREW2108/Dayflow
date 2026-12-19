@@ -1847,12 +1847,12 @@ p {
         line-height: 1;
     }
 
-    .rounded-sample {
-        font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+    .geometric-sample {
+        font-family: "Avenir Next", "Century Gothic", "Segoe UI", sans-serif;
     }
 
-    .serif-sample {
-        font-family: Georgia, "Times New Roman", serif;
+    .clean-sample {
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     }
 
     .mono-sample {
