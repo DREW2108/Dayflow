@@ -4,20 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101018">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dayflow">
 
-    <meta name="theme-color" content="#0b0d12">
-
-    <title>DAYFLOW | Organiza tu vida</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Dayflow | Tu día, más ligero</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-192.png">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -43,7 +38,7 @@
 
             <div class="sidebar-label">MENÚ PRINCIPAL</div>
 
-            <nav class="navigation">
+            <nav class="navigation" aria-label="Navegación principal">
 
                 <button class="nav-item active" data-page="home">
                     <i data-lucide="layout-dashboard"></i>
@@ -137,11 +132,7 @@
                 <div class="welcome-section">
 
                     <div>
-                        <span class="eyebrow">TU VIDA, A TU RITMO</span>
-
-                        <h1 id="greeting">Buenos días.</h1>
-
-                        <p>Organiza tu día y disfruta cada momento.</p>
+                        <h1>Hoy</h1>
                     </div>
 
                     <div class="welcome-date">
@@ -532,20 +523,53 @@
 
                     <h3>Apariencia</h3>
 
-                    <p>Color de acento</p>
+                    <span class="setting-label">Tema de pantalla</span>
+                    <div class="theme-switch" role="group" aria-label="Tema de pantalla">
+                        <button class="theme-option selected" data-theme="dark" aria-pressed="true" type="button">
+                            <i data-lucide="moon-star"></i>
+                            Oscuro
+                        </button>
+                        <button class="theme-option" data-theme="light" aria-pressed="false" type="button">
+                            <i data-lucide="sun"></i>
+                            Claro
+                        </button>
+                    </div>
 
-                    <div class="color-options">
+                    <p class="palette-description">Tema visual: el color cambia el fondo, las tarjetas y los detalles.</p>
 
-                        <button class="color-option selected" data-color="#a78bfa" style="--option:#a78bfa"></button>
+                    <div class="color-options" role="group" aria-label="Color de acento">
 
-                        <button class="color-option" data-color="#34d399" style="--option:#34d399"></button>
+                        <button class="color-option selected" data-palette="rose" style="--option:#a86162" aria-label="Rosa antiguo" aria-pressed="true"></button>
 
-                        <button class="color-option" data-color="#60a5fa" style="--option:#60a5fa"></button>
+                        <button class="color-option" data-palette="sage" style="--option:#667b59" aria-label="Salvia" aria-pressed="false"></button>
 
-                        <button class="color-option" data-color="#f59e0b" style="--option:#f59e0b"></button>
+                        <button class="color-option" data-palette="ocean" style="--option:#557d80" aria-label="Azul petróleo" aria-pressed="false"></button>
 
-                        <button class="color-option" data-color="#fb7185" style="--option:#fb7185"></button>
+                        <button class="color-option" data-palette="honey" style="--option:#9e7439" aria-label="Miel" aria-pressed="false"></button>
 
+                        <button class="color-option" data-palette="lavender" style="--option:#826d91" aria-label="Lavanda" aria-pressed="false"></button>
+
+                    </div>
+
+                    <div class="setting-divider"></div>
+                    <span class="setting-label">Estilo de fuente</span>
+                    <div class="font-options" role="group" aria-label="Estilo de fuente">
+                        <button class="font-option selected" data-font="system" aria-pressed="true" type="button">
+                            <span class="font-sample system-sample">Aa</span>
+                            <span>Sistema</span>
+                        </button>
+                        <button class="font-option" data-font="rounded" aria-pressed="false" type="button">
+                            <span class="font-sample rounded-sample">Aa</span>
+                            <span>Redonda</span>
+                        </button>
+                        <button class="font-option" data-font="serif" aria-pressed="false" type="button">
+                            <span class="font-sample serif-sample">Aa</span>
+                            <span>Serif</span>
+                        </button>
+                        <button class="font-option" data-font="mono" aria-pressed="false" type="button">
+                            <span class="font-sample mono-sample">Aa</span>
+                            <span>Monoespaciada</span>
+                        </button>
                     </div>
 
                 </div>
@@ -556,6 +580,11 @@
 
                     <p>Tus actividades se guardan en este dispositivo.</p>
 
+                    <button class="primary-button install-button" id="install-app" type="button">
+                        <i data-lucide="download"></i>
+                        Instalar Dayflow
+                    </button>
+
                     <button class="secondary-button" id="export-data">
                         <i data-lucide="download"></i>
                         Exportar mis datos
@@ -565,6 +594,31 @@
 
             </section>
 
+            <section class="page" id="page-more">
+                <div class="page-intro">
+                    <span class="eyebrow">TU ESPACIO</span>
+                    <h1>Más opciones</h1>
+                    <p>Todo lo que necesitas, a un toque de distancia.</p>
+                </div>
+                <div class="more-grid">
+                    <button class="more-link card" data-goto="house">
+                        <i data-lucide="house"></i>
+                        <span><strong>Mi hogar</strong><small>Organiza tu casa</small></span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+                    <button class="more-link card" data-goto="statistics">
+                        <i data-lucide="chart-column"></i>
+                        <span><strong>Estadísticas</strong><small>Revisa tu progreso</small></span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+                    <button class="more-link card" data-goto="settings">
+                        <i data-lucide="settings-2"></i>
+                        <span><strong>Configuración</strong><small>Personaliza Dayflow</small></span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+                </div>
+            </section>
+
         </main>
 
     </div>
@@ -572,7 +626,7 @@
 
     <!-- MOBILE NAVIGATION -->
 
-    <nav class="mobile-navigation">
+    <nav class="mobile-navigation" aria-label="Navegación inferior">
 
         <button class="mobile-nav active" data-page="home">
             <i data-lucide="house"></i>
@@ -584,9 +638,9 @@
             <span>Rutina</span>
         </button>
 
-        <button class="mobile-nav" data-page="house">
-            <i data-lucide="house-plus"></i>
-            <span>Hogar</span>
+        <button class="mobile-nav" data-page="calendar">
+            <i data-lucide="calendar-days"></i>
+            <span>Agenda</span>
         </button>
 
         <button class="mobile-nav" data-page="personal">
@@ -594,9 +648,9 @@
             <span>Mi espacio</span>
         </button>
 
-        <button class="mobile-nav" data-page="statistics">
-            <i data-lucide="chart-column"></i>
-            <span>Informes</span>
+        <button class="mobile-nav" data-page="more">
+            <i data-lucide="ellipsis"></i>
+            <span>Más</span>
         </button>
 
     </nav>
@@ -658,6 +712,7 @@
     </div>
 
 
+    <script src="icons.js"></script>
     <script src="app.js"></script>
 
 </body>

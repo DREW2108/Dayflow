@@ -31,6 +31,49 @@ const CATEGORIES = [
     "Alimentación"
 ];
 
+const APPEARANCE_PALETTES = {
+    rose: {
+        swatch: "#a86162",
+        light: { bg: "#f2e9e2", surface: "rgba(255,249,244,.9)", deep: "rgba(237,222,213,.86)", text: "#493a36", muted: "#806e65", accent: "#a86162", accentSurface: "rgba(168,97,98,.12)", glow: "rgba(204,133,119,.3)", secondary: "rgba(218,180,131,.23)", banner: ["#ecddd3", "#f4e8df"], bannerBorder: "rgba(168,97,98,.2)" },
+        dark: { bg: "#211b1a", surface: "rgba(54,41,38,.9)", deep: "rgba(37,29,28,.9)", text: "#f2e7df", muted: "#b7a39a", accent: "#d59a91", accentSurface: "rgba(213,154,145,.14)", glow: "rgba(190,105,95,.32)", secondary: "rgba(213,170,113,.2)", banner: ["#49312f", "#30282d"], bannerBorder: "rgba(213,154,145,.22)" }
+    },
+    sage: {
+        swatch: "#667b59",
+        light: { bg: "#eaeee4", surface: "rgba(249,250,242,.9)", deep: "rgba(222,230,213,.86)", text: "#3d4639", muted: "#707b69", accent: "#667b59", accentSurface: "rgba(102,123,89,.12)", glow: "rgba(126,157,101,.3)", secondary: "rgba(190,180,125,.22)", banner: ["#dce7d7", "#edf0df"], bannerBorder: "rgba(102,123,89,.2)" },
+        dark: { bg: "#1b221c", surface: "rgba(43,55,43,.9)", deep: "rgba(30,40,31,.9)", text: "#e9eee3", muted: "#aab6a2", accent: "#a5bb91", accentSurface: "rgba(165,187,145,.13)", glow: "rgba(103,153,99,.3)", secondary: "rgba(186,174,103,.18)", banner: ["#293d31", "#29352e"], bannerBorder: "rgba(165,187,145,.2)" }
+    },
+    ocean: {
+        swatch: "#557d80",
+        light: { bg: "#e8efed", surface: "rgba(247,251,249,.9)", deep: "rgba(216,231,228,.86)", text: "#394746", muted: "#6d7d79", accent: "#557d80", accentSurface: "rgba(85,125,128,.12)", glow: "rgba(100,166,157,.28)", secondary: "rgba(198,176,132,.2)", banner: ["#d4e6e1", "#e7ece1"], bannerBorder: "rgba(85,125,128,.2)" },
+        dark: { bg: "#1a2323", surface: "rgba(40,56,56,.9)", deep: "rgba(27,39,39,.9)", text: "#e6efec", muted: "#a4b8b2", accent: "#94bbb3", accentSurface: "rgba(148,187,179,.13)", glow: "rgba(82,157,149,.3)", secondary: "rgba(196,166,112,.18)", banner: ["#25403d", "#293b3a"], bannerBorder: "rgba(148,187,179,.2)" }
+    },
+    honey: {
+        swatch: "#9e7439",
+        light: { bg: "#f1ecdf", surface: "rgba(255,251,241,.91)", deep: "rgba(235,224,200,.86)", text: "#494132", muted: "#817660", accent: "#9e7439", accentSurface: "rgba(158,116,57,.12)", glow: "rgba(198,157,87,.3)", secondary: "rgba(180,120,105,.18)", banner: ["#eee2c9", "#f5eddc"], bannerBorder: "rgba(158,116,57,.2)" },
+        dark: { bg: "#242016", surface: "rgba(55,47,32,.91)", deep: "rgba(38,33,23,.9)", text: "#f2ebd9", muted: "#b8aa8c", accent: "#d5b078", accentSurface: "rgba(213,176,120,.13)", glow: "rgba(184,134,55,.28)", secondary: "rgba(176,110,94,.18)", banner: ["#493a25", "#373126"], bannerBorder: "rgba(213,176,120,.2)" }
+    },
+    lavender: {
+        swatch: "#826d91",
+        light: { bg: "#eee9f0", surface: "rgba(251,247,252,.91)", deep: "rgba(229,219,234,.86)", text: "#453e49", muted: "#807486", accent: "#826d91", accentSurface: "rgba(130,109,145,.12)", glow: "rgba(156,126,170,.28)", secondary: "rgba(204,174,133,.2)", banner: ["#e6ddeb", "#f0e5e4"], bannerBorder: "rgba(130,109,145,.2)" },
+        dark: { bg: "#201b24", surface: "rgba(49,41,56,.91)", deep: "rgba(34,29,39,.9)", text: "#eee7f1", muted: "#b2a6b9", accent: "#bba8c8", accentSurface: "rgba(187,168,200,.13)", glow: "rgba(137,105,159,.29)", secondary: "rgba(197,157,115,.18)", banner: ["#3b3047", "#332b37"], bannerBorder: "rgba(187,168,200,.2)" }
+    }
+};
+
+const LEGACY_PALETTES = {
+    "#a78bfa": "lavender",
+    "#34d399": "sage",
+    "#60a5fa": "ocean",
+    "#f59e0b": "honey",
+    "#fb7185": "rose"
+};
+
+const FONT_FAMILIES = {
+    system: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    rounded: '"Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif',
+    serif: 'Georgia, "Times New Roman", serif',
+    mono: '"Courier New", Consolas, monospace'
+};
+
 function getTodayKey() {
     return dateKey(new Date());
 }
@@ -232,7 +275,10 @@ function createDefaultData() {
         records: {},
         water: {},
         personalActivities: [],
-        accent: "#a78bfa"
+        accent: "#a86162",
+        palette: "rose",
+        theme: "light",
+        font: "serif"
     };
 
 }
@@ -273,9 +319,6 @@ let selectedDate = new Date();
 
 let calendarDate = new Date();
 
-let weeklyChart = null;
-let categoryChart = null;
-
 function getDayTasks(date) {
 
     const day = date.getDay();
@@ -312,10 +355,13 @@ function navigate(page) {
     });
 
     document.querySelectorAll("[data-page]").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.page === page
-        );
+        const mobileMorePage = button.classList.contains("mobile-nav")
+            && button.dataset.page === "more"
+            && ["house", "statistics", "settings"].includes(page);
+        const isCurrent = button.dataset.page === page || mobileMorePage;
+        button.classList.toggle("active", isCurrent);
+        if (isCurrent) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
     });
 
     const target = document.getElementById(`page-${page}`);
@@ -331,7 +377,8 @@ function navigate(page) {
         personal: "Mi espacio",
         calendar: "Calendario",
         statistics: "Estadísticas",
-        settings: "Configuración"
+        settings: "Configuración",
+        more: "Más opciones"
     };
 
     document.getElementById("page-name").textContent = names[page] || page;
@@ -356,6 +403,27 @@ document.querySelectorAll("[data-goto]").forEach(button => {
     button.addEventListener("click", () => navigate(button.dataset.goto));
 });
 
+const glassSurfaces = ".card, .mobile-navigation, .topbar, .modal";
+
+document.addEventListener("pointermove", event => {
+    const surface = event.target.closest(glassSurfaces);
+    if (!surface) return;
+
+    const bounds = surface.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+
+    surface.style.setProperty("--glass-x", `${Math.max(0, Math.min(100, x))}%`);
+    surface.style.setProperty("--glass-y", `${Math.max(0, Math.min(100, y))}%`);
+    surface.classList.add("glass-active");
+});
+
+document.addEventListener("pointerout", event => {
+    const surface = event.target.closest(glassSurfaces);
+    if (!surface || (event.relatedTarget instanceof Node && surface.contains(event.relatedTarget))) return;
+    surface.classList.remove("glass-active");
+});
+
 
 /* ==========================================
    HEADER
@@ -371,15 +439,6 @@ function renderHeader() {
             day: "numeric",
             month: "long"
         });
-
-    const hour = now.getHours();
-
-    let greeting = "Buenas noches.";
-
-    if (hour < 12) greeting = "Buenos días.";
-    else if (hour < 19) greeting = "Buenas tardes.";
-
-    document.getElementById("greeting").textContent = greeting;
 
     document.getElementById("today-day").textContent =
         DAY_NAMES[now.getDay()];
@@ -507,7 +566,7 @@ function renderHome() {
     document.getElementById("total-count").textContent = total;
 
     document.getElementById("progress-circle").style.background =
-        `conic-gradient(var(--accent) ${percentage * 3.6}deg, #292d39 0deg)`;
+        `conic-gradient(var(--accent) ${percentage * 3.6}deg, var(--track) 0deg)`;
 
     document.getElementById("daily-percentage").textContent = percentage + "%";
 
@@ -1141,6 +1200,69 @@ document.getElementById("next-month").addEventListener("click", () => {
    STATISTICS
 ========================================== */
 
+function drawChart(canvas, labels, values, color, horizontal = false) {
+    const context = canvas.getContext("2d");
+    const styles = getComputedStyle(document.documentElement);
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    context.scale(ratio, ratio);
+    context.clearRect(0, 0, width, height);
+    context.font = `12px ${styles.getPropertyValue("--app-font").trim()}`;
+    context.fillStyle = styles.getPropertyValue("--muted").trim();
+    context.strokeStyle = styles.getPropertyValue("--chart-grid").trim();
+
+    if (horizontal) {
+        const labelWidth = Math.min(110, width * 0.32);
+        const chartWidth = width - labelWidth - 12;
+        const rowHeight = height / Math.max(values.length, 1);
+        values.forEach((value, index) => {
+            const y = index * rowHeight + rowHeight / 2;
+            context.textAlign = "right";
+            context.fillText(labels[index].slice(0, 14), labelWidth - 10, y + 4);
+            context.fillStyle = styles.getPropertyValue("--chart-track").trim();
+            context.fillRect(labelWidth, y - 5, chartWidth, 10);
+            context.fillStyle = color;
+            context.fillRect(labelWidth, y - 5, chartWidth * value / 100, 10);
+            context.fillStyle = styles.getPropertyValue("--muted").trim();
+        });
+        return;
+    }
+
+    const left = 32;
+    const right = 8;
+    const top = 14;
+    const bottom = 28;
+    const chartHeight = height - top - bottom;
+    const chartWidth = width - left - right;
+
+    for (let tick = 0; tick <= 100; tick += 25) {
+        const y = top + chartHeight * (1 - tick / 100);
+        context.beginPath();
+        context.moveTo(left, y);
+        context.lineTo(width - right, y);
+        context.stroke();
+        context.textAlign = "right";
+        context.fillText(`${tick}%`, left - 6, y + 4);
+    }
+
+    const slot = chartWidth / Math.max(values.length, 1);
+    values.forEach((value, index) => {
+        const barWidth = Math.min(28, slot * 0.58);
+        const barHeight = chartHeight * value / 100;
+        const x = left + slot * index + (slot - barWidth) / 2;
+        const y = top + chartHeight - barHeight;
+        context.fillStyle = color;
+        context.fillRect(x, y, barWidth, barHeight);
+        context.fillStyle = styles.getPropertyValue("--muted").trim();
+        context.textAlign = "center";
+        context.fillText(labels[index], x + barWidth / 2, height - 8);
+    });
+}
+
 function renderStatistics() {
 
     const labels = [];
@@ -1219,62 +1341,6 @@ function renderStatistics() {
 
     document.getElementById("stat-best").textContent = bestDay;
 
-    // WEEKLY CHART
-
-    const chartCanvas = document.getElementById("weekly-chart");
-
-    if (weeklyChart) weeklyChart.destroy();
-
-    weeklyChart = new Chart(chartCanvas, {
-
-        type: "bar",
-
-        data: {
-            labels,
-
-            datasets: [{
-                label: "Cumplimiento",
-                data: percentages,
-                backgroundColor: "#a78bfa",
-                borderRadius: 7,
-                barThickness: 28
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100,
-                    ticks: {
-                        color: "#858b9b",
-                        callback: value => value + "%"
-                    },
-                    grid: {
-                        color: "rgba(255,255,255,.06)"
-                    }
-                },
-
-                x: {
-                    ticks: { color: "#858b9b" },
-                    grid: { display: false }
-                }
-            },
-
-            plugins: {
-                legend: { display: false }
-            }
-
-        }
-
-    });
-
-
-    // CATEGORY CHART
-
     const categoryNames = Object.keys(categories);
 
     const categoryValues = categoryNames.map(category => {
@@ -1287,63 +1353,19 @@ function renderStatistics() {
 
     });
 
-    const categoryCanvas = document.getElementById("category-chart");
-
-    if (categoryChart) categoryChart.destroy();
-
-    categoryChart = new Chart(categoryCanvas, {
-
-        type: "bar",
-
-        data: {
-
-            labels: categoryNames,
-
-            datasets: [{
-                label: "Cumplimiento",
-                data: categoryValues,
-                backgroundColor: "#60a5fa",
-                borderRadius: 6
-            }]
-
-        },
-
-        options: {
-
-            indexAxis: "y",
-
-            responsive: true,
-
-            maintainAspectRatio: false,
-
-            scales: {
-
-                x: {
-                    beginAtZero: true,
-                    max: 100,
-                    ticks: {
-                        color: "#858b9b",
-                        callback: value => value + "%"
-                    },
-                    grid: {
-                        color: "rgba(255,255,255,.06)"
-                    }
-                },
-
-                y: {
-                    ticks: { color: "#858b9b" },
-                    grid: { display: false }
-                }
-
-            },
-
-            plugins: {
-                legend: { display: false }
-            }
-
-        }
-
-    });
+    drawChart(
+        document.getElementById("weekly-chart"),
+        labels.map(label => label.slice(0, 3)),
+        percentages,
+        getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()
+    );
+    drawChart(
+        document.getElementById("category-chart"),
+        categoryNames,
+        categoryValues,
+        getComputedStyle(document.documentElement).getPropertyValue("--blue").trim(),
+        true
+    );
 
 }
 
@@ -1352,44 +1374,102 @@ function renderStatistics() {
    SETTINGS
 ========================================== */
 
-document.querySelectorAll(".color-option").forEach(button => {
+function loadAppearance() {
+    const root = document.documentElement;
+    const theme = data.theme === "dark" ? "dark" : "light";
+    const font = Object.prototype.hasOwnProperty.call(FONT_FAMILIES, data.font)
+        ? data.font
+        : "serif";
+    const paletteId = APPEARANCE_PALETTES[data.palette]
+        ? data.palette
+        : LEGACY_PALETTES[data.accent] || "rose";
+    const palette = APPEARANCE_PALETTES[paletteId];
+    const colors = palette[theme];
+    const semantic = theme === "light"
+        ? { green: "#648064", blue: "#617d91", pink: "#a96770", orange: "#a6783e" }
+        : { green: "#9bb69a", blue: "#91acbd", pink: "#d59a91", orange: "#d4ae75" };
+    const shared = theme === "light"
+        ? { track: "#ded7cf", hole: "#fffaf5", grid: "rgba(70,58,51,.13)", chartTrack: "rgba(70,58,51,.1)" }
+        : { track: "#3d3532", hole: "#2a2322", grid: "rgba(255,255,255,.1)", chartTrack: "rgba(255,255,255,.08)" };
 
-    button.addEventListener("click", () => {
+    data.palette = paletteId;
+    data.accent = palette.swatch;
+    root.dataset.theme = theme;
+    root.dataset.palette = paletteId;
+    root.dataset.font = font;
+    root.style.setProperty("--app-font", FONT_FAMILIES[font]);
+    root.style.setProperty("--bg", colors.bg);
+    root.style.setProperty("--surface", colors.surface);
+    root.style.setProperty("--surface-deep", colors.deep);
+    root.style.setProperty("--surface-light", theme === "light"
+        ? "rgba(255,255,255,.72)"
+        : "rgba(255,255,255,.075)");
+    root.style.setProperty("--border", theme === "light"
+        ? "rgba(70,58,51,.14)"
+        : "rgba(255,255,255,.11)");
+    root.style.setProperty("--text", colors.text);
+    root.style.setProperty("--muted", colors.muted);
+    root.style.setProperty("--accent", colors.accent);
+    root.style.setProperty("--accent-on", theme === "light" ? "#fffaf5" : "#302623");
+    root.style.setProperty("--accent-surface", colors.accentSurface);
+    root.style.setProperty("--theme-glow", colors.glow);
+    root.style.setProperty("--theme-glow-secondary", colors.secondary);
+    root.style.setProperty("--banner-start", colors.banner[0]);
+    root.style.setProperty("--banner-end", colors.banner[1]);
+    root.style.setProperty("--banner-border", colors.bannerBorder);
+    root.style.setProperty("--track", shared.track);
+    root.style.setProperty("--progress-hole", shared.hole);
+    root.style.setProperty("--chart-grid", shared.grid);
+    root.style.setProperty("--chart-track", shared.chartTrack);
+    Object.entries(semantic).forEach(([name, value]) => {
+        root.style.setProperty(`--${name}`, value);
+    });
+    document.querySelector('meta[name="theme-color"]').content =
+        theme === "light" ? "#f1f4fa" : "#101018";
 
-        const color = button.dataset.color;
-
-        data.accent = color;
-
-        document.documentElement.style.setProperty("--accent", color);
-
-        document.querySelectorAll(".color-option").forEach(option => {
-            option.classList.remove("selected");
-        });
-
-        button.classList.add("selected");
-
-        saveData();
-
+    document.querySelectorAll(".theme-option").forEach(button => {
+        const selected = button.dataset.theme === theme;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
     });
 
-});
-
-function loadAppearance() {
-
-    if (data.accent) {
-        document.documentElement.style.setProperty("--accent", data.accent);
-    }
+    document.querySelectorAll(".font-option").forEach(button => {
+        const selected = button.dataset.font === font;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+    });
 
     document.querySelectorAll(".color-option").forEach(button => {
-
-        button.classList.toggle(
-            "selected",
-            button.dataset.color === data.accent
-        );
-
+        const selected = button.dataset.palette === paletteId;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
     });
-
 }
+
+document.querySelectorAll(".theme-option").forEach(button => {
+    button.addEventListener("click", () => {
+        data.theme = button.dataset.theme;
+        loadAppearance();
+        saveData();
+    });
+});
+
+document.querySelectorAll(".color-option").forEach(button => {
+    button.addEventListener("click", () => {
+        data.palette = button.dataset.palette;
+        data.accent = APPEARANCE_PALETTES[data.palette].swatch;
+        loadAppearance();
+        saveData();
+    });
+});
+
+document.querySelectorAll(".font-option").forEach(button => {
+    button.addEventListener("click", () => {
+        data.font = button.dataset.font;
+        loadAppearance();
+        saveData();
+    });
+});
 
 
 /* ==========================================
@@ -1415,6 +1495,30 @@ document.getElementById("export-data").addEventListener("click", () => {
 
     URL.revokeObjectURL(url);
 
+});
+
+let installPrompt = null;
+const installButton = document.getElementById("install-app");
+
+window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+});
+
+window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installButton.hidden = true;
+});
+
+installButton.addEventListener("click", async () => {
+    if (!installPrompt) {
+        alert("Para instalarla, abre el menú de tu navegador y elige «Añadir a pantalla de inicio».");
+        return;
+    }
+
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
 });
 
 
@@ -1459,3 +1563,8 @@ function initialize() {
 }
 
 initialize();
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.error("No se pudo preparar el modo sin conexión:", error));
+}
