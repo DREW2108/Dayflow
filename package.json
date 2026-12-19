@@ -1,0 +1,17 @@
+{
+  "name": "dayflow",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "copy:web": "node scripts/copy-web-assets.mjs",
+    "android:sync": "npm run copy:web && cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}
