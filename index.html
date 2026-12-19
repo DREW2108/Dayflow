@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b0d12">
+
+    <title>DAYFLOW | Organiza tu vida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="orbit"></i>
+                </div>
+
+                <div>
+                    <h2>DAYFLOW</h2>
+                    <span>YOUR PERSONAL SPACE</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MENÚ PRINCIPAL</div>
+
+            <nav class="navigation">
+
+                <button class="nav-item active" data-page="home">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Inicio</span>
+                </button>
+
+                <button class="nav-item" data-page="routine">
+                    <i data-lucide="list-checks"></i>
+                    <span>Mi rutina</span>
+                </button>
+
+                <button class="nav-item" data-page="house">
+                    <i data-lucide="house"></i>
+                    <span>Mi hogar</span>
+                </button>
+
+                <button class="nav-item" data-page="personal">
+                    <i data-lucide="heart"></i>
+                    <span>Mi espacio</span>
+                </button>
+
+                <button class="nav-item" data-page="calendar">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Calendario</span>
+                </button>
+
+                <button class="nav-item" data-page="statistics">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Estadísticas</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-label">PERSONALIZACIÓN</div>
+
+                <button class="nav-item" data-page="settings">
+                    <i data-lucide="settings-2"></i>
+                    <span>Configuración</span>
+                </button>
+
+                <div class="profile-card">
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <strong>Mi espacio</strong>
+                        <span>Organiza tu vida</span>
+                    </div>
+
+                    <i data-lucide="ellipsis"></i>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <i data-lucide="orbit"></i>
+                    DAYFLOW
+                </div>
+
+                <div class="breadcrumb">
+                    Mi espacio <span>/</span> <strong id="page-name">Inicio</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="date-display" id="header-date"></div>
+
+                    <button class="icon-button" id="notification-btn">
+                        <i data-lucide="bell"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- HOME -->
+
+            <section class="page active" id="page-home">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <span class="eyebrow">TU VIDA, A TU RITMO</span>
+
+                        <h1 id="greeting">Buenos días.</h1>
+
+                        <p>Organiza tu día y disfruta cada momento.</p>
+                    </div>
+
+                    <div class="welcome-date">
+                        <span id="today-day"></span>
+                        <strong id="today-number"></strong>
+                        <span id="today-month"></span>
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+
+                <div class="dashboard-grid">
+
+                    <div class="card progress-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <span class="eyebrow">TU PROGRESO</span>
+                                <h3>Resumen de hoy</h3>
+                            </div>
+
+                            <div class="small-icon purple">
+                                <i data-lucide="activity"></i>
+                            </div>
+                        </div>
+
+                        <div class="progress-content">
+
+                            <div class="progress-circle" id="progress-circle">
+                                <div>
+                                    <strong id="progress-number">0%</strong>
+                                    <span>Completado</span>
+                                </div>
+                            </div>
+
+                            <div class="progress-details">
+                                <div>
+                                    <strong id="completed-count">0</strong>
+                                    <span>Completadas</span>
+                                </div>
+
+                                <div>
+                                    <strong id="pending-count">0</strong>
+                                    <span>Pendientes</span>
+                                </div>
+
+                                <div>
+                                    <strong id="total-count">0</strong>
+                                    <span>Actividades</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WATER -->
+
+                    <div class="card water-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <span class="eyebrow">HÁBITO DIARIO</span>
+                                <h3>Hidratación</h3>
+                            </div>
+
+                            <div class="small-icon blue">
+                                <i data-lucide="droplets"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="water-info">
+                            <strong id="water-count">0</strong>
+                            <span>/ 8 vasos</span>
+                        </div>
+
+                        <div class="water-glasses" id="water-glasses"></div>
+
+                        <button class="secondary-button water-add" id="add-water">
+                            <i data-lucide="plus"></i>
+                            Registrar vaso
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TASKS -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">TU PLANIFICACIÓN</span>
+                        <h2>Tu día de hoy</h2>
+                    </div>
+
+                    <button class="text-button" data-goto="routine">
+                        Ver toda la rutina
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="card daily-card">
+
+                    <div class="day-progress-header">
+                        <span id="daily-summary">Tus actividades de hoy</span>
+                        <span id="daily-percentage">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="daily-progress"></div>
+                    </div>
+
+                    <div id="home-tasks" class="task-list"></div>
+
+                </div>
+
+
+                <!-- PERSONAL SPACE -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">UN MOMENTO PARA TI</span>
+                        <h2>Tu espacio personal</h2>
+                    </div>
+
+                    <button class="text-button" data-goto="personal">
+                        Explorar
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="personal-banner">
+
+                    <div class="banner-content">
+                        <span>NO TODO ES PRODUCTIVIDAD</span>
+                        <h2>También mereces<br>disfrutar tu día.</h2>
+                        <p>Regálate un momento para hacer lo que te gusta.</p>
+
+                        <button class="banner-button" data-goto="personal">
+                            Mi tiempo
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="banner-decoration">
+                        <i data-lucide="moon-star"></i>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ROUTINE -->
+
+            <section class="page" id="page-routine">
+
+                <div class="page-intro">
+                    <span class="eyebrow">ORGANIZA TU TIEMPO</span>
+                    <h1>Mi rutina</h1>
+                    <p>Un paso a la vez. Organiza tus actividades.</p>
+                </div>
+
+                <div class="weekday-selector" id="weekday-selector"></div>
+
+                <div class="routine-summary card">
+                    <div>
+                        <span class="eyebrow">ACTIVIDADES DEL DÍA</span>
+                        <h3 id="routine-date-title">Mi rutina</h3>
+                    </div>
+
+                    <button class="primary-button" id="add-task-btn">
+                        <i data-lucide="plus"></i>
+                        Nueva actividad
+                    </button>
+                </div>
+
+                <div id="routine-tasks"></div>
+
+            </section>
+
+
+            <!-- HOUSE -->
+
+            <section class="page" id="page-house">
+
+                <div class="page-intro">
+                    <span class="eyebrow">TU HOGAR EN ARMONÍA</span>
+                    <h1>Mi hogar</h1>
+                    <p>Pequeñas tareas para mantener tu casa organizada.</p>
+                </div>
+
+                <div class="house-highlight card">
+
+                    <div class="small-icon green">
+                        <i data-lucide="house"></i>
+                    </div>
+
+                    <div>
+                        <h3>Un hogar organizado</h3>
+                        <p>Distribuye las tareas y evita acumular pendientes.</p>
+                    </div>
+
+                </div>
+
+                <div class="house-grid" id="house-grid"></div>
+
+            </section>
+
+
+            <!-- PERSONAL -->
+
+            <section class="page" id="page-personal">
+
+                <div class="personal-intro">
+
+                    <span class="eyebrow">ESTE ESPACIO ES TUYO</span>
+
+                    <h1>Mi espacio<span>.</span></h1>
+
+                    <p>
+                        Aquí no tienes obligaciones.
+                        Solo cosas que disfrutas hacer.
+                    </p>
+
+                </div>
+
+                <div class="personal-categories" id="personal-categories"></div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">SIN PRISAS</span>
+                        <h2>¿Qué quieres hacer hoy?</h2>
+                    </div>
+                </div>
+
+                <div class="personal-activity-grid" id="personal-activities"></div>
+
+                <div class="personal-note card">
+
+                    <i data-lucide="heart"></i>
+
+                    <div>
+                        <h3>Recuerda algo importante</h3>
+                        <p>
+                            Descansar también es parte de una vida equilibrada.
+                            No necesitas estar ocupado todo el tiempo.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CALENDAR -->
+
+            <section class="page" id="page-calendar">
+
+                <div class="page-intro">
+                    <span class="eyebrow">ORGANIZACIÓN</span>
+                    <h1>Calendario</h1>
+                    <p>Consulta tus actividades y organiza tus semanas.</p>
+                </div>
+
+                <div class="card calendar-card">
+
+                    <div class="calendar-header">
+
+                        <button class="icon-button" id="prev-month">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <h2 id="calendar-month"></h2>
+
+                        <button class="icon-button" id="next-month">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="calendar-grid" id="calendar-grid"></div>
+
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PLANIFICACIÓN</span>
+                        <h2>Actividades del día seleccionado</h2>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div id="calendar-tasks" class="task-list"></div>
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="page" id="page-statistics">
+
+                <div class="page-intro">
+                    <span class="eyebrow">ANÁLISIS PERSONAL</span>
+                    <h1>Estadísticas</h1>
+                    <p>Conoce tu progreso y revisa tu constancia.</p>
+                </div>
+
+                <div class="statistics-grid">
+
+                    <div class="card stat-card">
+                        <span>Actividades completadas</span>
+                        <strong id="stat-completed">0</strong>
+                        <small>Esta semana</small>
+                    </div>
+
+                    <div class="card stat-card">
+                        <span>Porcentaje promedio</span>
+                        <strong id="stat-average">0%</strong>
+                        <small>Cumplimiento semanal</small>
+                    </div>
+
+                    <div class="card stat-card">
+                        <span>Día más productivo</span>
+                        <strong id="stat-best">-</strong>
+                        <small>Según tus registros</small>
+                    </div>
+
+                </div>
+
+                <div class="card chart-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="eyebrow">ÚLTIMOS SIETE DÍAS</span>
+                            <h3>Actividad semanal</h3>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="weekly-chart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="card chart-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="eyebrow">DISTRIBUCIÓN</span>
+                            <h3>Progreso por categoría</h3>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="category-chart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+
+            <section class="page" id="page-settings">
+
+                <div class="page-intro">
+                    <span class="eyebrow">PERSONALIZA TU EXPERIENCIA</span>
+                    <h1>Configuración</h1>
+                    <p>Adapta DAYFLOW a tu manera de vivir.</p>
+                </div>
+
+                <div class="card settings-card">
+
+                    <h3>Apariencia</h3>
+
+                    <p>Color de acento</p>
+
+                    <div class="color-options">
+
+                        <button class="color-option selected" data-color="#a78bfa" style="--option:#a78bfa"></button>
+
+                        <button class="color-option" data-color="#34d399" style="--option:#34d399"></button>
+
+                        <button class="color-option" data-color="#60a5fa" style="--option:#60a5fa"></button>
+
+                        <button class="color-option" data-color="#f59e0b" style="--option:#f59e0b"></button>
+
+                        <button class="color-option" data-color="#fb7185" style="--option:#fb7185"></button>
+
+                    </div>
+
+                </div>
+
+                <div class="card settings-card">
+
+                    <h3>Datos</h3>
+
+                    <p>Tus actividades se guardan en este dispositivo.</p>
+
+                    <button class="secondary-button" id="export-data">
+                        <i data-lucide="download"></i>
+                        Exportar mis datos
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="mobile-navigation">
+
+        <button class="mobile-nav active" data-page="home">
+            <i data-lucide="house"></i>
+            <span>Inicio</span>
+        </button>
+
+        <button class="mobile-nav" data-page="routine">
+            <i data-lucide="list-checks"></i>
+            <span>Rutina</span>
+        </button>
+
+        <button class="mobile-nav" data-page="house">
+            <i data-lucide="house-plus"></i>
+            <span>Hogar</span>
+        </button>
+
+        <button class="mobile-nav" data-page="personal">
+            <i data-lucide="heart"></i>
+            <span>Mi espacio</span>
+        </button>
+
+        <button class="mobile-nav" data-page="statistics">
+            <i data-lucide="chart-column"></i>
+            <span>Informes</span>
+        </button>
+
+    </nav>
+
+
+    <!-- ADD TASK MODAL -->
+
+    <div class="modal-overlay" id="task-modal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">PERSONALIZA TU DÍA</span>
+                    <h2>Nueva actividad</h2>
+                </div>
+
+                <button class="icon-button" id="close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <form id="task-form">
+
+                <label>Nombre de la actividad</label>
+                <input type="text" id="task-name" placeholder="Ej. Estudiar inglés" required>
+
+                <label>Categoría</label>
+
+                <select id="task-category">
+                    <option value="Estudios">Estudios</option>
+                    <option value="Hogar">Hogar</option>
+                    <option value="Ejercicio">Ejercicio</option>
+                    <option value="Salud">Salud</option>
+                    <option value="Mascotas">Mascotas</option>
+                    <option value="Familia">Familia</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Alimentación">Alimentación</option>
+                </select>
+
+                <label>Horario</label>
+                <input type="time" id="task-time" value="09:00">
+
+                <label>Frecuencia</label>
+
+                <select id="task-frequency">
+                    <option value="daily">Todos los días</option>
+                    <option value="weekly">Solo este día de la semana</option>
+                </select>
+
+                <button class="primary-button full-button" type="submit">
+                    Crear actividad
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
