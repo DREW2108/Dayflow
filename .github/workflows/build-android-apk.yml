@@ -34,7 +34,7 @@ jobs:
         run: npm run android:sync
       - name: Build installable APK
         working-directory: android
-        run: ./gradlew --no-daemon assembleDebug
+        run: chmod +x ./gradlew && ./gradlew --no-daemon assembleDebug
       - name: Prepare release asset
         run: |
           mkdir -p dist
